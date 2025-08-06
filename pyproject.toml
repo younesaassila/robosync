@@ -1,0 +1,47 @@
+[project]
+name = "robosync"
+version = "1.0.0"
+description = "A wrapper around Robocopy that provides a simple CLI for mirroring user directories."
+authors = [{ name = "Younes Aassila", email = "contact@aassila.com" }]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "typer (>=0.16.0,<0.17.0)",
+    "wakepy (>=0.10.2.post1,<0.11.0)",
+]
+
+[project.scripts]
+robosync = "robosync.main:app"
+
+[project.urls]
+Repository = "https://github.com/younesaassila/robosync.git"
+
+
+[tool.poetry]
+packages = [{ include = "robosync", from = "src" }]
+
+[tool.poetry.group.dev]
+optional = true
+
+[tool.poetry.group.dev.dependencies]
+black = "^25.1.0"
+flake8 = "^7.3.0"
+pytest = "^8.4.1"
+
+[tool.poetry.requires-plugins]
+poetry-pyinstaller-plugin = ">=1.3.0,<2.0.0"
+
+
+[tool.poetry-pyinstaller-plugin.scripts]
+robosync = { source = "src/robosync/main.py", type = "onefile", add_version = true }
+
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
