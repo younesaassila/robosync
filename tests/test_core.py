@@ -1,18 +1,20 @@
 import os
 from pathlib import Path
+
 import pytest
 from typer import BadParameter
+
 from robosync.core import (
     DirAccessMode,
+    get_source_basename,
     print_error,
     print_warning,
     validate_attributes,
     validate_directory,
-    get_source_basename,
 )
 
 
-def test_print_error(capsys: pytest.CaptureFixture):
+def test_print_error(capsys: pytest.CaptureFixture[str]):
     message = "This is an error message"
     print_error(message)
     captured = capsys.readouterr()
@@ -21,7 +23,7 @@ def test_print_error(capsys: pytest.CaptureFixture):
     ), f"Expected error message '{message}' not found in stderr"
 
 
-def test_print_warning(capsys: pytest.CaptureFixture):
+def test_print_warning(capsys: pytest.CaptureFixture[str]):
     message = "This is a warning message"
     print_warning(message)
     captured = capsys.readouterr()
@@ -158,7 +160,7 @@ def test_validate_directory_path(
         ),
     ],
 )
-def test_get_source_basename(source, sources, expected):
+def test_get_source_basename(source: Path, sources: list[Path], expected: str):
     actual = get_source_basename(source, sources)
     assert (
         actual == expected

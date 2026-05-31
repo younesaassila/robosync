@@ -1,21 +1,23 @@
 import ctypes
-from importlib.metadata import version
 import os
+from importlib.metadata import version
 from pathlib import Path
-from rich import print
-import typer
 from typing import Annotated
+
+import typer
+from rich import print
 from wakepy import keep
+
 from robosync.core import (
     DirAccessMode,
     ExcludeJunctionPoints,
     RobocopyOptions,
+    get_source_basename,
     print_error,
     print_warning,
+    robocopy_mirror_directory,
     validate_attributes,
     validate_directory,
-    get_source_basename,
-    robocopy_mirror_directory,
     validate_robocopy_mirror,
 )
 
@@ -23,7 +25,7 @@ app = typer.Typer()
 
 
 def get_default_sources() -> list[Path]:
-    from robosync.known_folders import get_known_folder_path, FOLDERID
+    from robosync.known_folders import FOLDERID, get_known_folder_path
 
     folder_ids = [
         FOLDERID.Desktop,
@@ -165,7 +167,7 @@ def main(
             print_warning(f"Failed to delete existing log file '{log_file}': {e}")
 
     # Keep track of copied directories to check for additional ones in the destination
-    copied_dirs = []
+    copied_dirs: list[str] = []
     # Start the copying process
     options = RobocopyOptions(
         exclude_attributes=exclude_attributes,

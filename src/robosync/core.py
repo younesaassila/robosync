@@ -1,17 +1,18 @@
-from dataclasses import dataclass
-from enum import Enum
 import filecmp
-from functools import lru_cache
 import os
-from pathlib import Path
-from rich import print
-from rich.console import Console
-from rich.panel import Panel
 import stat
 import subprocess
 import time
-from typer import BadParameter
+from dataclasses import dataclass
+from enum import Enum
+from functools import lru_cache
+from pathlib import Path
 from typing import Callable
+
+from rich import print
+from rich.console import Console
+from rich.panel import Panel
+from typer import BadParameter
 
 
 class DirAccessMode(str, Enum):
@@ -266,7 +267,7 @@ def validate_robocopy_mirror(
 ) -> bool:
     """Validate that the source and destination directories are the same after mirroring."""
 
-    def compare_directories(comparison: filecmp.dircmp) -> bool:
+    def compare_directories(comparison: filecmp.dircmp[str]) -> bool:
         result = True
 
         if not options.dry_run:
