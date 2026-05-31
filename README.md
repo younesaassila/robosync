@@ -56,8 +56,8 @@ robosync.exe --help
 ### Prerequisites
 
 - [Python](https://www.python.org/) 3.12 or later
-- [Poetry](https://python-poetry.org/) 2.0.0 or later
-- [poetry-pyinstaller-plugin](https://github.com/thmahe/poetry-pyinstaller-plugin) 1.3.0 or later
+- [Poetry](https://python-poetry.org/) 2.2 or later
+- [poetry-pyinstaller-plugin](https://github.com/thmahe/poetry-pyinstaller-plugin) 2.0 or later
 
 ### Setup
 
